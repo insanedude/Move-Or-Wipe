@@ -23,6 +23,7 @@ public class UniqueCapsuleBonusMultiplier : MonoBehaviour
     {
         playerCollision.normalCapsulePoints *= multiplier;
         playerCollision.rareCapsulePoints *= multiplier;
+        
         float elapsedTime = 0f;
         while (elapsedTime < bonusDurationTimeMultiplier)
         {

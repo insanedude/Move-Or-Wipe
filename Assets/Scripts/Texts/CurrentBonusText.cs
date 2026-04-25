@@ -15,5 +15,6 @@ public class CurrentBonusText : MonoBehaviour
         }
 
         currentBonusTextOnScreen.text = "";
+        // baseTimeTextOnScreen.text = $"Спавн капсули через:\n{CapsuleSpawner.CapsuleSpawnerInstance.timeToSpawn}\nсекунди";
     }
 }

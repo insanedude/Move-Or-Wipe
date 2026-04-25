@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public GamePausing gamePausing;
     public ProgressBarController progressBarController;
     public PlayerCollision playerCollision;
+    public ToastManager toastManager;
 
     private bool isPressed = false;
     
@@ -35,7 +36,7 @@ public class GameManager : MonoBehaviour
         changeMaterialWhenLevelUp.ChangeFloor();
         audioSource.Play();
         progressBarController.SetFillAmount(amountToNextLevel);
-        Debug.Log(StartAfterGuide.InputedUsername);
+        // Debug.Log(StartAfterGuide.InputedUsername);
     }
 
     private void Start()
@@ -108,6 +109,11 @@ public class GameManager : MonoBehaviour
         if (playerCollision.capsulesCollected >= amountToNextLevel)
         {
             LevelCompletion();
+            if (!ToastManager.instance.gameObject.activeInHierarchy)
+            {
+                ToastManager.instance.gameObject.SetActive(true);
+            }
+            ToastManager.instance.ShowToast("Рівень пройдено!");
         }
     }
 

@@ -41,7 +41,7 @@ public class LeaderboardTable : MonoBehaviour
     private void CreateLeaderboardEntryTransform(LeaderboardEntry leaderboardEntry, Transform container, 
         List<Transform> transformList)
     {
-        float templateHeight = 40f;
+        float templateHeight = 35f;
         Transform entryTransform = Instantiate(entryTemplate, container);
         RectTransform entryRectTransform = entryTransform.GetComponent<RectTransform>();
         entryRectTransform.anchoredPosition = new Vector2(0, -templateHeight * transformList.Count);

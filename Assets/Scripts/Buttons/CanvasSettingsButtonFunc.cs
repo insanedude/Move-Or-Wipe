@@ -6,10 +6,16 @@ public class CanvasSettingsButtonFunc : MonoBehaviour
 {
     public GamePausing gamePausing;
     public GameSettings gameSettings;
+    public MusicRandomizer musicRandomizer;
 
     public void ButtonContinue()
     {
         gameSettings.settingsMenuUI.SetActive(false);
         gamePausing.pauseMenuUI.SetActive(true);
+    }
+
+    public void ButtonSkipMusic()
+    {
+        musicRandomizer.StopCurrentMusicAndPlayNext();
     }
 }

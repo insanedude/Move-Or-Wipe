@@ -69,7 +69,7 @@ public class MusicRandomizer : MonoBehaviour
         }
     }
     
-    void StopCurrentMusicAndPlayNext()
+    public void StopCurrentMusicAndPlayNext()
     {
         if (musicToPlay.isPlaying)
         {

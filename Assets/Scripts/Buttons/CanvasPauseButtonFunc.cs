@@ -5,6 +5,7 @@ public class CanvasPauseButtonFunc : MonoBehaviour
 {
     public GamePausing gamePausing;
     public GameSettings gameSettings;
+    public GameLeaveConfirmation gameLeaveConfirmation;
     public void ButtonResume()
     {
         gamePausing.TogglePause();
@@ -18,7 +19,7 @@ public class CanvasPauseButtonFunc : MonoBehaviour
         
     public void ButtonQuit()
     {
-        SceneManager.LoadScene(0);
-        MusicRandomizer.MusicRandomizerInstance.musicToPlay.Stop();
+        gamePausing.pauseMenuUI.SetActive(false);
+        gameLeaveConfirmation.confirmationMenuUI.SetActive(true);
     }
 }
