@@ -1,0 +1,45 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+class MonoBehaviour <<Unity>> {
+}
+
+class GameManager {
+  + int currentScore
+  + bool isGameOver
+  + StartGame()
+  + AddScore(int amount)
+  + GameOver()
+}
+
+class PlayerController {
+  - float movementSpeed
+  - Vector2 direction
+  + Move(Vector2 input)
+  - OnCollisionEnter(Collision col)
+}
+
+class InventorySystem {
+  - List<Item> storedItems
+  + AddItemToInventory(Item item)
+  + UseItem(int index)
+}
+
+class CapsuleSpawner {
+  - float spawnInterval
+  - GameObject capsulePrefab
+  + SpawnFromPool()
+  - CalculateSafePosition()
+}
+
+MonoBehaviour <|-- GameManager
+MonoBehaviour <|-- PlayerController
+MonoBehaviour <|-- InventorySystem
+MonoBehaviour <|-- CapsuleSpawner
+
+GameManager "1" *-- "1" CapsuleSpawner : Керує генерацією >
+GameManager "1" *-- "1" PlayerController : Відстежує стан >
+PlayerController "1" o-- "1" InventorySystem : Містить >
+
+@enduml

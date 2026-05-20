@@ -1,0 +1,37 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+state "Головне меню\n(StartMenu)" as Main
+state "Налаштування\n(GameSettings)" as Settings
+state "Таблиця лідерів\n(LeaderboardTable)" as Leaderboard
+state "Підтвердження виходу\n(GameLeaveConfirmation)" as ExitConf
+state "Навчання\n(StartAfterGuide)" as Guide
+state "Ігровий процес\n(GameSession)" as Game
+
+[*] --> Main
+
+Main --> Settings : Натиснуто кнопку\n"Налаштування"
+Settings --> Main : Натиснуто кнопку\n"Назад" / Збережено
+
+Main --> Leaderboard : Натиснуто кнопку\n"Рекорди"
+Leaderboard --> Main : Натиснуто кнопку\n"Закрити"
+
+Main --> ExitConf : Натиснуто кнопку\n"Вихід"
+ExitConf --> Main : Скасовано
+ExitConf --> [*] : Підтверджено вихід
+
+Main --> Guide : Натиснуто кнопку\n"Грати" (перший запуск)
+Guide --> Game : Навчання завершено
+
+Main --> Game : Натиснуто кнопку\n"Грати" (повторний запуск)
+
+state Game {
+  [*] --> Playing
+  Playing --> Paused : Натиснуто кнопку\nПауза
+  Paused --> Playing : Натиснуто кнопку\nПродовжити
+  Paused --> Main : Натиснуто кнопку\n"Вихід в меню"
+}
+
+@enduml

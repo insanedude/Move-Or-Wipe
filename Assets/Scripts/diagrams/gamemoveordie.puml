@@ -1,0 +1,20 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+package "Ігровий застосунок 'Move or Die'" {
+  [Підсистема UI\n(Canvas, EventSystem)] as UI
+  [Ігрове ядро\n(GameManager, Spawner)] as Core
+  [Фізична підсистема\n(PhysX, Colliders)] as Physics
+  [Аудіо підсистема\n(Audio Mixer, AudioSource)] as Audio
+  [Локальне сховище\n(PlayerPrefs)] as Storage
+}
+
+UI --> Core : Передача команд\n(запуск, пауза)
+Core --> Physics : Керування рухом
+Physics --> Core : Обробка зіткнень
+Core --> Audio : Маршрутизація звуків
+UI --> Audio : Гучність
+Core --> Storage : Збереження рекордів
+UI --> Storage : Налаштування користувача
+@enduml

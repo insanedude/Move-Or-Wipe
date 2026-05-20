@@ -1,0 +1,45 @@
+﻿@startuml
+allowmixing
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Ігрові скрипти (C#)" {
+    class SliderMusicChange <<UI Controller>>
+    class MusicRandomizer <<Audio Manager>>
+    class "Ігрові події\n(PlayerCollision, тощо)" as GameEvents <<Logic>>
+}
+
+package "Unity Components" {
+    component "AudioSource\n[Music]" as AS_Music
+    component "AudioSource\n[SFX]" as AS_SFX
+}
+
+package "Audio Mixer" {
+    object "Master Group" as Master
+    object "Music Group" as MusicGroup
+    object "SFX Group" as SFXGroup
+    
+    MusicGroup -up-> Master : Маршрутизація
+    SFXGroup -up-> Master : Маршрутизація
+}
+
+cloud "Динаміки пристрою" as Speakers
+
+' Зв'язки скриптів з компонентами
+MusicRandomizer --> AS_Music : Змінює AudioClip\nта викликає Play()
+GameEvents --> AS_SFX : Викликає\nPlayOneShot()
+
+' Керування мікшером
+SliderMusicChange ..> Master : Змінює гучність\n(через Exposed Parameters)
+SliderMusicChange ..> MusicGroup : Змінює гучність
+SliderMusicChange ..> SFXGroup : Змінює гучність
+
+' Маршрутизація аудіосигналу
+AS_Music ===> MusicGroup : Аудіосигнал (Output)
+AS_SFX ===> SFXGroup : Аудіосигнал (Output)
+
+Master ===> Speakers : Фінальний аудіомікс
+
+@enduml

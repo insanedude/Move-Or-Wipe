@@ -14,6 +14,7 @@ public class GameRestart : MonoBehaviour
             restartMenuUI.SetActive(false);
         }
     }
+
     public void Restart()
     {
         AudioListener.pause = true;
@@ -23,10 +24,18 @@ public class GameRestart : MonoBehaviour
         LeaderboardTable.AddLeaderboardEntry(StartAfterGuide.InputedUsername, capsulesCollected);
         restartMenuUI.SetActive(true);
         Time.timeScale = 0f;
+        
+        // Reset Level and Time
         GameManager.GameManagerInstance.newLevelTimeAddition = 0;
         GameManager.GameManagerInstance.currentLevel = 1;
+        
+        // Ensure max capsule baseline is reset properly for the current difficulty
+        GameManager.GameManagerInstance.ApplyDifficultySettings();
+
         PlayerCollision.PlayerCollisionInstance.capsulesCollected = 0;
         PlayerCollision.PlayerCollisionInstance.allCapsulesCollectedAmount = 0;
-        CapsuleSpawner.CapsuleSpawnerInstance.timeToSpawn = 2.5f;
+        
+        // Use the baseline variable instead of hardcoded 2.5f
+        CapsuleSpawner.CapsuleSpawnerInstance.timeToSpawn = GameManager.GameManagerInstance.basetimeToSpawn;
     }
 }

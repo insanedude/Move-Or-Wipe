@@ -1,0 +1,69 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+
+package "Модулі інтерфейсу та прогресу" {
+  [StartMenu] as SM
+  [LeaderboardTable] as LT
+  [ProgressBarController] as PBC
+  [ToastManager] as TM
+}
+
+package "Аудіовізуальні модулі" {
+  [SliderMusicChange] as SMC
+  [MusicRandomizer] as MR
+  [ChangeMaterialWhenLevelUp] as CMWL
+}
+
+package "Керуючі модулі" {
+  [GameSettings] as GS
+  [GamePausing] as GP
+  [GameRestart] as GR
+  [StartAfterGuide] as SAG
+  [GameManager] as GM
+}
+
+package "Модулі ігрової механіки та гравця" {
+  [GetCharacterPosition] as GCP
+  [CapsuleSpawner] as CS
+  [PlayerCollision] as PC
+  [PlatformManipulation] as PM
+  [AddMovement] as AM
+}
+
+package "Модулі унікальних бонусів" {
+  [UniqueCapsuleBonuses] as UCB
+}
+
+' Зв'язки ядра (йдуть вгору та вліво)
+GM -up-> GP : Пауза
+GM -up-> GR : Рестарт
+GM -up.> GS : Конфіг
+SAG -right-> GM : Готовність
+
+' Зв'язки інтерфейсу (знаходяться зліва та зверху)
+GM -left-> LT : Запис
+PBC -right.> GM : Прогрес
+TM -down.> GM : Події
+TM -down.> UCB : Ефекти
+
+' Зв'язки аудіовізуалу
+SMC -right-> MR : Гучність
+CMWL -up.> GM : Рівень
+CMWL -down-> PM : Текстури
+
+' Зв'язки механіки (йдуть знизу вгору до ядра)
+PC -up-> GM : Очки/Поразка
+CS -left.> GCP : Координати
+
+' Зв'язки бонусів (локалізовані внизу)
+CS -down-> UCB : Спавн
+PC -down-> UCB : Активація
+UCB -right.> AM : Модифікатори швидкості
+
+@enduml

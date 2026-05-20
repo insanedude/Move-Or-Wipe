@@ -1,7 +1,5 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using TMPro;
 
 public class StartAfterGuide : MonoBehaviour
@@ -9,6 +7,10 @@ public class StartAfterGuide : MonoBehaviour
     public static StartAfterGuide StartAfterGuideInstance;
     public TMP_InputField inputFieldUsername;
     public static string InputedUsername;
+
+    [Header("Scene Navigation")]
+    [Tooltip("Enter the Build Index of your SceneDifficulty here")]
+    public int difficultySceneIndex = 2; // Change this in the Inspector to match your Build Settings!
 
     private void Awake()
     {
@@ -25,28 +27,28 @@ public class StartAfterGuide : MonoBehaviour
             inputFieldUsername = GameObject.Find("UsernameInputField").GetComponent<TMP_InputField>();
         }
     }
-    public void ButtonStartGame()
+
+    // Attach this to the "Continue" or "Next" button in your Guide scene
+    public void ButtonContinueToDifficulty()
     {
         if (inputFieldUsername.text.Length <= 12)
         {
-            if (inputFieldUsername.text != "" )
+            if (inputFieldUsername.text != "")
             {
                 InputedUsername = inputFieldUsername.text;
-                if (AudioListener.pause)
-                {
-                    AudioListener.pause = false;
-                }
-                SceneManager.LoadScene(2);
+                
+                // Load the new Difficulty Scene
+                SceneManager.LoadScene(difficultySceneIndex);
             }
             else
             {
-                Debug.Log("inputfield is empty");
+                Debug.Log("InputField is empty");
             }
         }
         else
         {
             inputFieldUsername.text = "";
-            Debug.Log("inputfield is too long");
+            Debug.Log("InputField is too long");
         }
     }
 }

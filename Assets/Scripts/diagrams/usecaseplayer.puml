@@ -1,0 +1,21 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+
+actor "Гравець" as Player
+
+rectangle "Система 'Move or Wipe'" {
+  usecase "Запуск ігрової сесії" as UC1
+  usecase "Керування переміщенням персонажа" as UC2
+  usecase "Взаємодія з системою інвентарю" as UC3
+  usecase "Налаштування аудіомаршрутизації" as UC4
+  usecase "Перегляд таблиці лідерів" as UC5
+}
+
+Player --> UC1
+Player --> UC2
+Player --> UC3
+Player --> UC4
+Player --> UC5
+@enduml

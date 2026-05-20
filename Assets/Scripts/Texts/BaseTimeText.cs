@@ -8,6 +8,7 @@ public class BaseTimeText : MonoBehaviour
     
     void Update()
     {
-        baseTimeTextOnScreen.text = $"Спавн капсули через:\n{CapsuleSpawner.CapsuleSpawnerInstance.timeToSpawn}\nсекунди";
+        // Added :F1 to format the float to 1 decimal place
+        baseTimeTextOnScreen.text = $"Спавн капсули через:\n{CapsuleSpawner.CapsuleSpawnerInstance.timeToSpawn:F1}\nсекунди";
     }
 }

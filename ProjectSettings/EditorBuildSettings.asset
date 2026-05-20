@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SceneRulesShowcase.unity
     guid: 9748566c695ac1948b13aa1fc20288d2
   - enabled: 1
+    path: Assets/Scenes/SceneDifficulty.unity
+    guid: 15ab8a1101d4eb442a8a6760f4ceddfa
+  - enabled: 1
     path: Assets/Scenes/SceneGame.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1

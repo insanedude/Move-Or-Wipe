@@ -1,0 +1,36 @@
+﻿@startuml
+skinparam handwritten false
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Користувач" as User
+participant "UI / EventSystem\n(Virtual Joystick)" as UI
+participant "PlayerController" as PC
+participant "AddMovement" as AM
+participant "Rigidbody\n(PhysX)" as RB
+
+User -> UI: Дотик та рух по екрану
+activate UI
+
+UI -> PC: OnDrag(PointerEventData)
+activate PC
+
+PC -> PC: Нормалізація вектора\nнапрямку (Direction)
+PC -> AM: Передача напрямку\nруху
+activate AM
+
+AM -> AM: Розрахунок сили\nз урахуванням швидкості
+AM -> RB: AddForce(forceVector)
+activate RB
+
+RB --> AM: Оновлення координат
+deactivate RB
+
+AM --> PC: Завершення кадру
+deactivate AM
+
+PC --> UI: Очікування наступного\nвведення
+deactivate PC
+deactivate UI
+
+@enduml

@@ -15,7 +15,7 @@ public class PlayerCollision : MonoBehaviour
     public UniqueCapsuleBonusMultiplier uniqueCapsuleBonusMultiplier;
     public UniqueCapsuleBonusInstalevelup uniqueCapsuleBonusInstalevelup;
     public UniqueCapsuleBonusSlowedTime uniqueCapsuleBonusSlowedTime;
-    public CurrentBonusText currentBonusText;
+    public CurrentBonusText currentBonusText; 
     
     public int capsulesCollected;
     public int allCapsulesCollectedAmount;
@@ -27,6 +27,7 @@ public class PlayerCollision : MonoBehaviour
     {
         PlayerCollisionInstance = this;
     }
+
     void OnCollisionEnter(Collision collisionInfo)
     {
         if (collisionInfo.collider.name is "Capsule(Clone)")
@@ -56,8 +57,6 @@ public class PlayerCollision : MonoBehaviour
 
         if (collisionInfo.collider.name is "Unique Capsule(Clone)")
         {
-            // int randomizedUniqueCapsuleBonus = 1;
-            // int randomizedUniqueCapsuleBonus = Random.Range(0, 5);
             int randomizedUniqueCapsuleBonus = Random.Range(0, 6);
             switch (randomizedUniqueCapsuleBonus)
             {
@@ -67,33 +66,30 @@ public class PlayerCollision : MonoBehaviour
                     {
                         backupCapsulesIfOverflow = capsulesCollected - gameManager.amountToNextLevel;
                     }
-                    currentBonusText.currentBonusTextOnScreen.text = $"+{uniqueCapsuleBonusInstapoints.amountToAddUponUniqueCapsule} очків";
+                    currentBonusText.AddBuff($"+{uniqueCapsuleBonusInstapoints.amountToAddUponUniqueCapsule} очків", 3f, false);
                     break;
                 case 1:
                     StartCoroutine(uniqueCapsuleBonusMagnetism.Magnetism());
-                    currentBonusText.currentBonusTextOnScreen.text = "магнетизм: " + $"{uniqueCapsuleBonusMagnetism.bonusDurationTimeMagnetism} " + "секунд";
+                    currentBonusText.AddBuff("Магнетизм", uniqueCapsuleBonusMagnetism.bonusDurationTimeMagnetism);
                     break;
                 case 2:
                     StartCoroutine(uniqueCapsuleBonusBiggersize.MakeCharacterBigger());
-                    currentBonusText.currentBonusTextOnScreen.text = "збільшення персонажа: " + $"{uniqueCapsuleBonusBiggersize.bonusDurationTimeBiggersize} " + "секунд";
+                    currentBonusText.AddBuff("Збільшення персонажа", uniqueCapsuleBonusBiggersize.bonusDurationTimeBiggersize);
                     break;
                 case 3:
                     StartCoroutine(uniqueCapsuleBonusMultiplier.PointMultiplication());
-                    currentBonusText.currentBonusTextOnScreen.text = "мультиплікатор " + $"x{uniqueCapsuleBonusMultiplier.multiplier}: " +
-                                                                     $"{uniqueCapsuleBonusBiggersize.bonusDurationTimeBiggersize}" 
-                                                                     + " секунд";
+                    currentBonusText.AddBuff($"Мультиплікатор x{uniqueCapsuleBonusMultiplier.multiplier}", uniqueCapsuleBonusMultiplier.bonusDurationTimeMultiplier);
                     break;
                 case 4:
                     uniqueCapsuleBonusInstalevelup.InstaLevelUp();
-                    currentBonusText.currentBonusTextOnScreen.text = "моментальне підвищення рівня";
+                    currentBonusText.AddBuff("Моментальне підвищення рівня", 3f, false);
                     break;
                 case 5:
                     StartCoroutine(uniqueCapsuleBonusSlowedTime.SlowingTime());
-                    currentBonusText.currentBonusTextOnScreen.text = "уповільнення часу: " + $"{uniqueCapsuleBonusSlowedTime.bonusDurationTimeSlowedtime} " + "секунд";
+                    currentBonusText.AddBuff("Уповільнення часу", uniqueCapsuleBonusSlowedTime.bonusDurationTimeSlowedtime);
                     break;
             }
             Destroy(collisionInfo.collider.gameObject);
         }
     }
 }
-

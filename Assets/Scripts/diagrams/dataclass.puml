@@ -1,0 +1,19 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+object "PlayerPrefs (Реєстр ОС)" as Prefs {
+  + HighScore : Integer
+  + MasterVolume : Float
+  + MusicVolume : Float
+  + SFXVolume : Float
+  + IsTutorialCompleted : Integer
+}
+
+object "GameManager" as GM
+object "AudioRouter" as AR
+
+GM ..> Prefs : Запис/Читання рекордів
+AR ..> Prefs : Читання конфігурації звуку
+
+@enduml
